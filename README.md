@@ -1,15 +1,13 @@
 # EchoWorld
-Ask anything. Learn everything.
+Static site (HTML, CSS, JavaScript). No build step. Upload `index.html`, `vercel.json` and `README.md` to GitHub, then import the repo in Vercel.
 
-Static site (no build step). Upload these files to a GitHub repo, import the repo in Vercel, and deploy.
+## Optional setup (top of the script in index.html)
+- `GCID`: OAuth Web Client ID for "Continue with Gmail" (Google Cloud Console > Credentials; add your site URL under Authorized JavaScript origins).
+- `CONTACT_EMAIL`: your email, shows a Contact button in the footer.
 
-## Setup
-1. Open `index.html` and set `GOOGLE_CLIENT_ID` at the top of the script (needed only for "Continue with Google").
-   Create one at https://console.cloud.google.com/apis/credentials (OAuth client ID, Web) and add your Vercel domain under Authorized JavaScript origins.
-2. Deploy. Each visitor pastes their own Gemini API key(s) in Settings.
+## Use
+Sign up, open Settings, paste your access key (created in Google AI Studio), choose an engine and start chatting.
 
 ## Notes
-- Model: gemini-2.5-flash (default).
-- Accounts are stored in the visitor's browser only (no server). For shared accounts across devices, add a backend such as Firebase Auth or Supabase.
-
-Developed by Founder Zoya Naeem, BS Artificial Intelligence Student, University of Kotli.
+- Accounts, chats, settings and keys are stored in the visitor's browser only. Cross-device sync, a files library, email password reset and server-side security need a backend (Node/Express + a database).
+- Default engine: gemini-3.8-flash. If it fails, the app tries the other engines automatically.
